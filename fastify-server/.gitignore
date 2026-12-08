@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+.env.*.local
+*.tsbuildinfo
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+infrastructure/openbao/data/
+infrastructure/postgres/data/
+infrastructure/redis/data/
+infrastructure/rabbitmq/data/
