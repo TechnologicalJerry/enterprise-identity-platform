@@ -1,0 +1,51 @@
+{
+  "name": "enterprise-identity-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "build:clean": "tsc -b --clean tsconfig.json",
+    "typecheck": "tsc -b --noEmit tsconfig.json",
+    "dev:gateway": "npm run build:packages && npm --workspace=@eip/api-gateway run dev",
+    "dev:tenant": "npm run build:packages && npm --workspace=@eip/tenant-service run dev",
+    "dev:identity": "npm run build:packages && npm --workspace=@eip/identity-service run dev",
+    "dev:federation": "npm run build:packages && npm --workspace=@eip/federation-service run dev",
+    "dev:authorization": "npm run build:packages && npm --workspace=@eip/authorization-service run dev",
+    "dev:provisioning": "npm run build:packages && npm --workspace=@eip/provisioning-service run dev",
+    "build:packages": "npm --workspace=@eip/shared-kernel --workspace=@eip/config --workspace=@eip/logger --workspace=@eip/tenant-context --workspace=@eip/validation --workspace=@eip/event-contracts --workspace=@eip/security --workspace=@eip/database --workspace=@eip/testing run build",
+    "start:gateway": "node apps/api-gateway/dist/server.js",
+    "start:tenant": "node apps/tenant-service/dist/server.js",
+    "start:identity": "node apps/identity-service/dist/server.js",
+    "start:federation": "node apps/federation-service/dist/server.js",
+    "start:authorization": "node apps/authorization-service/dist/server.js",
+    "start:provisioning": "node apps/provisioning-service/dist/server.js",
+    "db:generate": "npm --workspace=@eip/database run db:generate",
+    "db:migrate": "npm --workspace=@eip/database run db:migrate",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.0.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}
