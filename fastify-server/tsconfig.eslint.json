@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "composite": false,
+    "paths": {
+      "@eip/shared-kernel": ["./packages/shared-kernel/src/index.ts"],
+      "@eip/config": ["./packages/config/src/index.ts"],
+      "@eip/logger": ["./packages/logger/src/index.ts"],
+      "@eip/tenant-context": ["./packages/tenant-context/src/index.ts"],
+      "@eip/validation": ["./packages/validation/src/index.ts"],
+      "@eip/event-contracts": ["./packages/event-contracts/src/index.ts"],
+      "@eip/security": ["./packages/security/src/index.ts"],
+      "@eip/database": ["./packages/database/src/index.ts"],
+      "@eip/testing": ["./packages/testing/src/index.ts"],
+      "@eip/tenant-service": ["./apps/tenant-service/src/module.ts"],
+      "@eip/identity-service": ["./apps/identity-service/src/module.ts"],
+      "@eip/federation-service": ["./apps/federation-service/src/module.ts"],
+      "@eip/authorization-service": ["./apps/authorization-service/src/module.ts"],
+      "@eip/provisioning-service": ["./apps/provisioning-service/src/module.ts"]
+    }
+  },
+  "include": ["apps/**/*.ts", "packages/**/*.ts", "tests/**/*.ts", "vitest.config.ts"],
+  "exclude": ["**/dist/**", "**/node_modules/**"]
+}
