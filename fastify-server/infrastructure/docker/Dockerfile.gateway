@@ -1,0 +1,40 @@
+# Production Dockerfile for API Gateway (multi-stage npm Workspaces build)
+FROM node:24-alpine AS base
+WORKDIR /app
+
+FROM base AS deps
+COPY package.json package-lock.json ./
+COPY apps/api-gateway/package.json ./apps/api-gateway/
+COPY apps/tenant-service/package.json ./apps/tenant-service/
+COPY apps/identity-service/package.json ./apps/identity-service/
+COPY apps/federation-service/package.json ./apps/federation-service/
+COPY apps/authorization-service/package.json ./apps/authorization-service/
+COPY apps/provisioning-service/package.json ./apps/provisioning-service/
+COPY packages/shared-kernel/package.json ./packages/shared-kernel/
+COPY packages/config/package.json ./packages/config/
+COPY packages/logger/package.json ./packages/logger/
+COPY packages/tenant-context/package.json ./packages/tenant-context/
+COPY packages/validation/package.json ./packages/validation/
+COPY packages/event-contracts/package.json ./packages/event-contracts/
+COPY packages/security/package.json ./packages/security/
+COPY packages/database/package.json ./packages/database/
+COPY packages/testing/package.json ./packages/testing/
+RUN npm ci
+
+FROM deps AS build
+COPY tsconfig.base.json tsconfig.json ./
+COPY packages ./packages
+COPY apps ./apps
+RUN npm run build
+
+FROM base AS runtime
+ENV NODE_ENV=production
+RUN addgroup -S eip && adduser -S eip -G eip
+COPY --from=build /app/package.json ./
+COPY --from=build /app/package-lock.json ./
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/packages ./packages
+COPY --from=build /app/apps ./apps
+USER eip
+EXPOSE 4000
+CMD ["node", "apps/api-gateway/dist/server.js"]
