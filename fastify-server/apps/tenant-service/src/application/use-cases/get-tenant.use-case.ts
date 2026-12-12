@@ -1,0 +1,17 @@
+import type { TrustedTenantContext } from '@eip/tenant-context';
+import { TenantNotFoundError } from '../../domain/errors/tenant.errors.js';
+import type { TenantRepositoryPort } from '../../domain/repositories/tenant.repository.js';
+import { toTenantDto, type TenantDto } from '../dto/tenant.dto.js';
+
+export class GetTenantUseCase {
+  public constructor(private readonly tenantRepository: TenantRepositoryPort) {}
+
+  public async execute(context: TrustedTenantContext): Promise<TenantDto> {
+    const tenant = await this.tenantRepository.findById(context);
+    if (!tenant) {
+      throw new TenantNotFoundError(context.tenantId);
+    }
+    const settings = await this.tenantRepository.findSettings(context);
+    return toTenantDto(tenant, settings);
+  }
+}
