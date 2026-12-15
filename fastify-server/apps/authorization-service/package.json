@@ -1,0 +1,37 @@
+{
+  "name": "@eip/authorization-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/module.js",
+  "types": "./dist/module.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/module.d.ts",
+      "default": "./dist/module.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@eip/config": "^0.1.0",
+    "@eip/database": "^0.1.0",
+    "@eip/event-contracts": "^0.1.0",
+    "@eip/logger": "^0.1.0",
+    "@eip/security": "^0.1.0",
+    "@eip/shared-kernel": "^0.1.0",
+    "@eip/tenant-context": "^0.1.0",
+    "@eip/validation": "^0.1.0",
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/rate-limit": "^11.3.0",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.8",
+    "zod": "^4.6.7"
+  }
+}
