@@ -1,0 +1,20 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/shared-kernel" },
+    { "path": "./packages/config" },
+    { "path": "./packages/logger" },
+    { "path": "./packages/tenant-context" },
+    { "path": "./packages/validation" },
+    { "path": "./packages/event-contracts" },
+    { "path": "./packages/security" },
+    { "path": "./packages/database" },
+    { "path": "./packages/testing" },
+    { "path": "./apps/tenant-service" },
+    { "path": "./apps/identity-service" },
+    { "path": "./apps/federation-service" },
+    { "path": "./apps/authorization-service" },
+    { "path": "./apps/provisioning-service" },
+    { "path": "./apps/api-gateway" }
+  ]
+}
