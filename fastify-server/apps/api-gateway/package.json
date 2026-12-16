@@ -1,0 +1,38 @@
+{
+  "name": "@eip/api-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/app.js",
+  "types": "./dist/app.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@eip/authorization-service": "^0.1.0",
+    "@eip/config": "^0.1.0",
+    "@eip/database": "^0.1.0",
+    "@eip/federation-service": "^0.1.0",
+    "@eip/identity-service": "^0.1.0",
+    "@eip/logger": "^0.1.0",
+    "@eip/provisioning-service": "^0.1.0",
+    "@eip/security": "^0.1.0",
+    "@eip/shared-kernel": "^0.1.0",
+    "@eip/tenant-context": "^0.1.0",
+    "@eip/tenant-service": "^0.1.0",
+    "@eip/validation": "^0.1.0",
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/formbody": "^9.0.2",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/swagger": "^9.9.6",
+    "@fastify/swagger-ui": "^6.1.5",
+    "fastify": "^5.12.8",
+    "ioredis": "^6.1.1",
+    "zod": "^4.6.7"
+  }
+}
