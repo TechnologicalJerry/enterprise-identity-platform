@@ -1,0 +1,23 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "references": [
+    { "path": "../../packages/shared-kernel" },
+    { "path": "../../packages/config" },
+    { "path": "../../packages/logger" },
+    { "path": "../../packages/tenant-context" },
+    { "path": "../../packages/validation" },
+    { "path": "../../packages/security" },
+    { "path": "../../packages/database" },
+    { "path": "../tenant-service" },
+    { "path": "../identity-service" },
+    { "path": "../federation-service" },
+    { "path": "../authorization-service" },
+    { "path": "../provisioning-service" }
+  ],
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.test.ts", "dist"]
+}
